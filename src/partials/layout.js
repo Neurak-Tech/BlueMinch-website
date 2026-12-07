@@ -113,7 +113,6 @@ function footer(ctx) {
       <span><a href="${ctx.url('privacy-policy/')}">Privacy</a> · <a href="${ctx.url('terms-and-conditions/')}">Terms</a></span></div>
   </div>
 </footer>
-${wa ? `<a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp Blue Minch">WA</a>` : ''}
 <div class="sticky-cta" data-sticky-cta>${btn(ctx.url('enquire/'), 'Get a Free Sample')}</div>
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Video player" hidden>
   <div class="vmodal-bar"><span class="mono" data-vtitle></span><span><button type="button" class="vm-btn" data-vfs>Full screen</button><button type="button" class="vm-btn" data-vclose>Close ✕</button></span></div>
