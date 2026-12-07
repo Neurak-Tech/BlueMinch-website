@@ -75,7 +75,7 @@
     "_note": "Email confirmed. Phone, address and map still pending. Instagram is not linked until the client confirms the profile URL."
   },
   "whatsapp": {
-    "number": "918101414114",
+    "number": "",
     "message": "Hi Blue Minch, I'd like to discuss a production requirement.",
     "_note": "Leave number empty to hide every WhatsApp CTA. Use international format without + (e.g. 91XXXXXXXXXX)."
   },
@@ -94,8 +94,8 @@
     }
   ],
   "forms": {
-    "_note": "A valid submit opens WhatsApp to `whatsapp` (international, no +) with the entered details as the pre-filled message. If an endpoint is also set, the same details are POSTed as JSON.",
-    "whatsapp": "918101414114",
+    "_note": "For now a valid submit goes to the contact page. Leave whatsapp empty. If an endpoint is also set, the same details are POSTed as JSON.",
+    "whatsapp": "",
     "enquiry": {
       "endpoint": ""
     },
