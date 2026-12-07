@@ -185,7 +185,7 @@
     modal.addEventListener('click', function (e) { if (e.target === modal || e.target === stage) requestClose(); });
   }
 
-  /* ---------- Forms: validation, then WhatsApp (and a JSON POST when an endpoint is set) ---------- */
+  /* ---------- Forms: validation, then the contact page (and a JSON POST when an endpoint is set) ---------- */
   var msgs = {
     valueMissing: 'This field is required.', typeMismatchEmail: 'Enter a valid email address, e.g. name@company.com.',
     typeMismatchUrl: 'Enter a full link starting with https://', patternMismatch: 'Enter a valid phone number.',
@@ -236,40 +236,6 @@
       el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) show(el, fieldErr(el)); });
     });
 
-    var clean = function (s) { return (s || '').replace(/\*|\(optional\)/g, '').replace(/\s+/g, ' ').trim(); };
-    var fieldLabel = function (el) {
-      if (el.id) { var lab = form.querySelector('label[for="' + el.id + '"]'); if (lab) return clean(lab.textContent); }
-      var lg = el.closest('fieldset') && el.closest('fieldset').querySelector('legend');
-      return lg ? clean(lg.textContent) : el.name;
-    };
-    // Readable message, in form order. Skips the honeypot, the consent tick and anything left blank.
-    var waText = function () {
-      var lines = [], grouped = {};
-      $$('input, select, textarea', form).forEach(function (el) {
-        if (!el.name || el.name === '_gotcha' || el.name === 'consent' || el.closest('[hidden]')) return;
-        if (el.type === 'radio' || el.type === 'checkbox') {
-          if (grouped[el.name]) return; grouped[el.name] = true;
-          var picked = $$('input', form).filter(function (c) { return c.name === el.name && c.checked; }).map(function (c) {
-            return clean((c.closest('label') || c).textContent || c.value); });
-          if (picked.length) lines.push(fieldLabel(el) + ': ' + picked.join(', '));
-          return;
-        }
-        var v = el.tagName === 'SELECT' ? (el.value ? clean(el.options[el.selectedIndex].text) : '') : (el.value || '').trim();
-        if (v) lines.push(fieldLabel(el) + ': ' + v);
-      });
-      var title = clean(($('h2', form) || {}).textContent) || id;
-      var text = 'Blue Minch website — ' + title + '\n\n' + lines.join('\n') + '\n\nPage: ' + location.href;
-      return text.length > 3500 ? text.slice(0, 3400) + '\n…(message shortened)' : text;
-    };
-    var openWhatsApp = function () {
-      var num = String((window.BM && window.BM.forms && window.BM.forms.whatsapp) || '').replace(/\D/g, '');
-      if (!num) return false;
-      var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(waText());
-      var w = window.open(url, '_blank');
-      if (w) { try { w.opener = null; } catch (err) {} } else location.href = url;
-      return true;
-    };
-
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       status.className = 'form-status mono'; status.textContent = '';
@@ -285,15 +251,9 @@
       if ($('[name="_gotcha"]', form).value) return; // bot
       var data = {}; new FormData(form).forEach(function (v, k) { if (k === '_gotcha') return; data[k] = data[k] ? [].concat(data[k], v) : v; });
       data._form = id; data._page = location.href;
-      var opened = openWhatsApp();
       if (!cfg.endpoint) {
-        if (opened) {
-          status.className = 'form-status mono ok';
-          status.textContent = 'WhatsApp is opening with your details. Tap send there to reach us.';
-        } else {
-          status.className = 'form-status mono bad';
-          status.textContent = 'We couldn’t send this just now. Please try again in a little while.';
-        }
+        var root = (window.BM && window.BM.root) || '/';
+        location.href = root + 'contact/';
         return;
       }
       var btnEl = $('button[type="submit"]', form); btnEl.disabled = true; status.textContent = 'Sending…';
