@@ -1,5 +1,5 @@
 // Form partials. A valid submit goes to the contact page for now. An endpoint, when set, also receives a JSON POST.
-const { esc, label, pic } = require('../lib');
+const { esc } = require('../lib');
 
 const f = {
   text: (name, lab, o = {}) => `<div class="field${o.half ? ' half' : ''}"${o.only ? ` data-only="${o.only}"` : ''}>
@@ -67,24 +67,6 @@ module.exports = {
     ${f.text('portfolio', 'Link to any work (if you have it)', { type: 'url', ph: 'https://' })}
     ${f.area('why', 'Why do you want to become a video editor?', { req: true, min: 20 })}
   `, 'Apply now'),
-  quick: (ctx) => `<dialog class="qe" id="qe" aria-labelledby="qe-h">
-  <div class="qe-grid">
-    <div class="qe-media" aria-hidden="true">${pic(ctx, 'team-office', { eager: true, sizes: '(min-width:720px) 18rem, 46vw', pcls: 'qe-pin qe-pin-a' })}${pic(ctx, 'army-3', { eager: true, sizes: '(min-width:720px) 18rem, 46vw', pcls: 'qe-pin qe-pin-b' })}</div>
-    <form class="bm-form" data-form="quick" novalidate>
-      <div class="qe-top">${label('Quick enquiry')}<button class="qe-x" type="button" data-qe-close aria-label="Close">✕</button></div>
-      <h2 id="qe-h">Send a quick brief.</h2>
-      <p class="qe-lead">Your name and what you need. We’ll take you to the contact page.</p>
-      <div class="form-errsum" role="alert" tabindex="-1" hidden></div>
-      <div class="fields">
-        ${f.text('name', 'Full name', { id: 'qe-name', req: true, ac: 'name', min: 2 })}
-        ${f.area('note', 'What should we make?', { req: true, min: 8, rows: 3 })}
-        ${f.consent()}${f.hp()}
-      </div>
-      <div class="form-foot"><button class="btn btn-primary" type="submit"><span>Continue</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
-      <p class="form-status mono" role="status" aria-live="polite"></p></div>
-    </form>
-  </div>
-</dialog>`,
   careers: () => shell('careers', 'Apply to Blue Minch', `
     ${f.text('name', 'Full name', { req: true, ac: 'name', half: true, min: 2 })}
     ${f.text('email', 'Email', { req: true, type: 'email', ac: 'email', half: true })}

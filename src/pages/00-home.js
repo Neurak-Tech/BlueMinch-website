@@ -1,7 +1,6 @@
 // Homepage — PRD §9, sections S01–S14 with the PRD's exact headlines and copy.
 const { esc, label, btn, photo, clientWall, timeline, ctaBand, chip, fp, vById, answerBlock, slideshow, ACADEMY_SLIDES, SILIGURI_PATH, processH2 } = require('../lib');
 const nav = require('../partials/nav');
-const forms = require('../partials/forms');
 
 module.exports = {
   path: '',
@@ -196,7 +195,6 @@ ${ctx.faq([
 
 <!-- S14 Final CTA -->
 ${ctaBand(ctx, s.closingLine.text, { tone: 'blue', kicker: 'Your move', sub: 'Give us a brief. Experience our execution.' })}
-${forms.quick(ctx)}
 `;
   }
 };

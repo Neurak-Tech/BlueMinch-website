@@ -364,24 +364,4 @@
     requestAnimationFrame(stepHscroll);
   }
 
-  // Homepage: once the solutions block has scrolled above the viewport, open a short enquiry dialog.
-  var qe = d.getElementById('qe'), gate = d.querySelector('.s-firepower');
-  if (qe && gate && typeof qe.showModal === 'function') {
-    var qeShown = false;
-    var openQe = function () {
-      if (qeShown || qe.open) return;
-      qeShown = true;
-      qe.showModal();
-      d.body.classList.add('qe-open');
-      var first = qe.querySelector('input:not([type="hidden"])');
-      if (first) first.focus();
-    };
-    var closeQe = function () { if (qe.open) qe.close(); };
-    qe.addEventListener('close', function () { d.body.classList.remove('qe-open'); });
-    qe.querySelector('[data-qe-close]').addEventListener('click', closeQe);
-    qe.addEventListener('click', function (e) { if (e.target === qe) closeQe(); });
-    var pastGate = function () { if (gate.getBoundingClientRect().bottom < 72) openQe(); };
-    window.addEventListener('scroll', pastGate, { passive: true });
-    pastGate();
-  }
 })();
